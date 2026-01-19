@@ -1,0 +1,33 @@
+[project]
+name = "contrarian-screener"
+version = "0.1.0"
+description = "Find oversold stocks with negative sentiment for contrarian investing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.30.0",
+    "asciichartpy>=1.5.25",
+    "beautifulsoup4>=4.14.3",
+    "feedparser>=6.0.10",
+    "httpx>=0.28.1",
+    "lxml>=6.0.2",
+    "pandas>=2.3.3",
+    "plotly>=5.18.0",
+    "python-dotenv>=1.2.1",
+    "rich>=14.2.0",
+    "sqlite-utils>=3.39",
+    "streamlit>=1.30.0",
+    "typer>=0.21.1",
+    "yfinance>=1.0",
+]
+
+[project.scripts]
+contrarian = "contrarian.cli:app"
+contrarian-web = "contrarian.web.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["contrarian"]
